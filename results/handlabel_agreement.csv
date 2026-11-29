@@ -1,0 +1,8 @@
+category,decisions,agree,kappa,author_yes,claude_yes
+error_info,20,18,0.798,11,11
+expected_behaviour,20,19,0.8276,17,16
+implementation_details,20,16,0.5455,16,12
+external_references,20,19,0.898,12,11
+reproduction_steps,20,16,0.6117,13,9
+version_environment,20,16,0.6,10,6
+ALL,120,104,0.7261,79,65

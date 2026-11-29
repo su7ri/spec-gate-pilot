@@ -1,0 +1,28 @@
+              category  decisions  agree  kappa  author_yes  claude_yes
+            error_info         20     18  0.798          11          11
+    expected_behaviour         20     19  0.828          17          16
+implementation_details         20     16  0.545          16          12
+   external_references         20     19  0.898          12          11
+    reproduction_steps         20     16  0.612          13           9
+   version_environment         20     16  0.600          10           6
+                   ALL        120    104  0.726          79          65
+
+Disagreements (item, category): author vs Claude
+  H03 version_environment      author 1, Claude 0
+  H04 implementation_details   author 1, Claude 0
+  H05 reproduction_steps       author 1, Claude 0
+  H06 version_environment      author 1, Claude 0
+  H07 implementation_details   author 1, Claude 0
+  H08 implementation_details   author 1, Claude 0
+  H10 implementation_details   author 1, Claude 0
+  H10 external_references      author 1, Claude 0
+  H15 error_info               author 0, Claude 1
+  H15 reproduction_steps       author 1, Claude 0
+  H17 expected_behaviour       author 1, Claude 0
+  H17 version_environment      author 1, Claude 0
+  H19 error_info               author 1, Claude 0
+  H19 reproduction_steps       author 1, Claude 0
+  H19 version_environment      author 1, Claude 0
+  H20 reproduction_steps       author 1, Claude 0
+
+saved results/handlabel_agreement.csv (counts only, no texts)

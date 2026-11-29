@@ -1,0 +1,54 @@
+24 systems, 1699 annotated issues; resolve rate per system from 0.002 to 0.530
+
+By human label (0 = well specified ... 3): share of systems that resolve the issue
+                  n  mean_share  resolved_by_none
+underspecified                                   
+0.0             396       0.299             0.227
+1.0             653       0.208             0.354
+2.0             542       0.132             0.496
+3.0             108       0.112             0.491
+Spearman rho (human label vs share resolved) -0.273 [-0.314, -0.229]  (negative = underspecified issues are resolved less)
+
+Per system: resolve rate on fine (human 0 or 1) vs bounce (human 2 or 3) issues
+                                                         fine  bounce   diff
+20231010_rag_claude2                                    0.030   0.012  0.017
+20231010_rag_gpt35                                      0.004   0.000  0.004
+20231010_rag_swellama13b                                0.009   0.005  0.004
+20231010_rag_swellama7b                                 0.009   0.005  0.004
+20240402_rag_claude3opus                                0.051   0.022  0.030
+20240402_rag_gpt4                                       0.021   0.008  0.013
+20240402_sweagent_claude3opus                           0.116   0.062  0.055
+20240402_sweagent_gpt4                                  0.163   0.078  0.085
+20240509_amazon-q-developer-agent-20240430-dev          0.186   0.085  0.101
+20240615_appmap-navie_gpt4o                             0.187   0.098  0.088
+20240617_factory_code_droid                             0.265   0.123  0.142
+20240620_sweagent_claude3.5sonnet                       0.226   0.103  0.123
+20240628_autocoderover-v20240620                        0.261   0.095  0.166
+20240721_amazon-q-developer-agent-20240719-dev          0.264   0.129  0.135
+20240728_sweagent_gpt4o                                 0.161   0.071  0.090
+20240820_honeycomb                                      0.291   0.140  0.151
+20241103_OpenHands-CodeAct-2.1-sonnet-20241022          0.366   0.202  0.165
+20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022  0.319   0.160  0.159
+20250131_amazon-q-developer-agent-20241202-dev          0.377   0.195  0.181
+20250227_sweagent-claude-3-7-20250219                   0.410   0.245  0.165
+20250522_amazon-q-developer-agent-20250405-dev          0.453   0.263  0.190
+20250605_atlassian-rovo-dev                             0.514   0.283  0.231
+20251027_salesforce_SAGE                                0.522   0.309  0.213
+20251219_sonar-foundation-agent_claude-opus-4-5         0.608   0.405  0.204
+systems with a higher rate on fine issues: 24 of 24
+
+Within repository (repos with at least 50 issues): Spearman rho human label vs share resolved
+  astropy/astropy              n=72   rho -0.350
+  django/django                n=652  rho -0.258
+  matplotlib/matplotlib        n=125  rho -0.164
+  pydata/xarray                n=79   rho -0.408
+  pytest-dev/pytest            n=89   rho -0.350
+  scikit-learn/scikit-learn    n=165  rho -0.281
+  sphinx-doc/sphinx            n=139  rho -0.304
+  sympy/sympy                  n=298  rho -0.308
+
+Do the model scores track agent failure? Spearman rho with share resolved
+  TF-IDF out-of-fold score   rho -0.132 [-0.177, -0.085]  (n=1699)
+  Haiku rating               rho -0.262 [-0.308, -0.218]  (n=1699)
+
+saved results/agent_outcomes_by_label.csv and results/agent_outcomes_by_system.csv (no per-issue rows)
