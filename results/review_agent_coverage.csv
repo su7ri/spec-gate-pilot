@@ -1,0 +1,4 @@
+variant,n,rho,lo,hi
+script 15 (missing counted as not resolved),1699,-0.2726,-0.3168,-0.2245
+coverage-aware (mean over systems that have a status),1699,-0.2723,-0.3156,-0.2268
+only issues with a status in every system,1565,-0.2687,-0.3157,-0.2218

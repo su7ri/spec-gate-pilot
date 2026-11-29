@@ -1,0 +1,75 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (5694 > 512). Running this sequence through the model will result in indexing errors
+==============================================================================
+A. Precision and share flagged (pooled over the 4 held-out folds; true share 0.383, n=1699)
+                     model  flagged_share  precision  recall  f1_bounce  tp  fp  fn   tn
+               length_only          0.490      0.418   0.535      0.469 348 485 302  564
+                  tfidf_lr          0.455      0.490   0.583      0.533 379 394 271  655
+           finetune seed 0          0.641      0.403   0.675      0.505 439 650 211  399
+           finetune seed 1          0.750      0.399   0.783      0.529 509 766 141  283
+           finetune seed 2          0.728      0.399   0.760      0.524 494 743 156  306
+  finetune 3-seed ensemble          0.709      0.402   0.745      0.522 484 720 166  329
+ haiku primary (rating>=2)          0.034      0.754   0.066      0.122  43  14 607 1035
+haiku post-hoc (rating>=1)          0.743      0.447   0.868      0.590 564 699  86  350
+(precision = share of the flagged issues that the annotators rated 2 or 3; the true share is the 'no skill' level)
+
+==============================================================================
+B. Majority-rule label. POST-HOC; nothing retrained; the scores and predictions are the ones above.
+issues with three ratings that are also in the study: 1695 of 1699
+check: 'at least 1 of 3' equals the study label for all of them? mismatches = 0
+
+Rule: at least 1 of 3 (the study's label) | positives 648 of 1695 (38.2%)
+  model                        AUROC [95% interval]       flagged   precision recall
+  length_only                  0.546 [0.518, 0.575]        0.490     0.417     0.534
+  tfidf_lr                     0.627 [0.600, 0.654]        0.455     0.491     0.585
+  finetune 3-seed ensemble     0.560 [0.531, 0.591]        0.709     0.401     0.744
+  haiku primary (rating>=2)    0.617 [0.596, 0.637]        0.034     0.754     0.066
+
+Rule: at least 2 of 3 (majority) | positives 243 of 1695 (14.3%)
+  model                        AUROC [95% interval]       flagged   precision recall
+  length_only                  0.610 [0.572, 0.652]        0.490     0.186     0.634
+  tfidf_lr                     0.668 [0.630, 0.706]        0.455     0.218     0.691
+  finetune 3-seed ensemble     0.635 [0.594, 0.675]        0.709     0.170     0.840
+  haiku primary (rating>=2)    0.642 [0.618, 0.665]        0.034     0.456     0.107
+
+Rule: 3 of 3 (unanimous) | positives 61 of 1695 (3.6%)
+  model                        AUROC [95% interval]       flagged   precision recall
+  length_only                  0.618 [0.532, 0.696]        0.490     0.048     0.656
+  tfidf_lr                     0.691 [0.625, 0.755]        0.455     0.062     0.787
+  finetune 3-seed ensemble     0.683 [0.605, 0.752]        0.709     0.044     0.869
+  haiku primary (rating>=2)    0.661 [0.614, 0.710]        0.034     0.193     0.180
+
+(Thresholded precision/recall use predictions made for the 'at least 1' label, so a stricter rule is expected to
+ lower precision. AUROC does not depend on the threshold. Intervals resample issues, not repositories.)
+
+==============================================================================
+C. Issues the encoder sees in full (<= 512 tokens) versus issues it cuts (> 512). Descriptive; long and short
+   issues also differ in other ways, so this does not isolate the effect of truncation.
+                       group    n  true_share  tfidf_auroc  tfidf_macro_f1  tfidf_flagged  ft_ens_auroc  ft_ens_macro_f1  ft_ens_flagged  auroc_ft_minus_tfidf  diff_lo  diff_hi
+<= 512 tokens (seen in full) 1069       0.407        0.634           0.603          0.519         0.570            0.434           0.823                -0.063   -0.102   -0.020
+          > 512 tokens (cut)  630       0.341        0.603           0.572          0.346         0.512            0.493           0.514                -0.091   -0.140   -0.037
+
+==============================================================================
+D. Agent outcomes: what does 'not resolved' mean? (script 15 counts every issue that is not listed as resolved)
+24 systems: 13 files list every status (generated, applied, resolved, ...); 11 list only resolved (+ no_generation, no_logs)
+
+Annotated issues with NO status at all, per system that lists every status (counted as 'not resolved' by script 15):
+20231010_rag_swellama13b            54
+20231010_rag_swellama7b              8
+20240402_rag_claude3opus             4
+20240402_sweagent_claude3opus       22
+20240402_sweagent_gpt4              22
+20240615_appmap-navie_gpt4o          5
+20240617_factory_code_droid          8
+20240628_autocoderover-v20240620    36
+systems with no missing issue: 5 of 13
+annotated issues with at least one missing status: 134 of 1699 (7.9%)
+
+Spearman rho, human label vs share of systems that resolved the issue:
+  script 15 (missing counted as not resolved)              n=1699  rho -0.273 [-0.317, -0.225]
+  coverage-aware (mean over systems that have a status)    n=1699  rho -0.272 [-0.316, -0.227]
+  only issues with a status in every system                n=1565  rho -0.269 [-0.316, -0.222]
+
+Mean coverage-aware share by human label 0/1/2/3: {0: 0.3, 1: 0.209, 2: 0.133, 3: 0.113}
+systems with a higher resolve rate on fine (0-1) than on bounce (2-3) issues, coverage-aware: 24 of 24
+
+saved results/review_precision_flagged.csv, review_majority_rule.csv, review_truncation_split.csv, review_agent_coverage.csv

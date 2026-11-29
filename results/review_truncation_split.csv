@@ -1,0 +1,3 @@
+group,n,true_share,tfidf_auroc,tfidf_macro_f1,tfidf_flagged,ft_ens_auroc,ft_ens_macro_f1,ft_ens_flagged,auroc_ft_minus_tfidf,diff_lo,diff_hi
+<= 512 tokens (seen in full),1069,0.4069,0.6337,0.6031,0.5192,0.5704,0.434,0.8232,-0.0633,-0.1024,-0.0197
+> 512 tokens (cut),630,0.3413,0.6026,0.5725,0.346,0.512,0.4926,0.5143,-0.0906,-0.1401,-0.0366

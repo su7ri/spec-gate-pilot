@@ -23,7 +23,7 @@ Author: Soroush Azari
 | majority class | 0.382 | 0.500 | 0.000 | 0.000 |
 | word count only | 0.529 | 0.547 | 0.069 | 0.535 |
 | TF-IDF + logistic regression | 0.598 | 0.626 | 0.200 | 0.583 |
-| distilroberta fine-tuned (mean of 3 seeds) | 0.474 | 0.561 | 0.050 | 0.745 |
+| distilroberta fine-tuned (3-seed ensemble) | 0.474 | 0.561 | 0.050 | 0.745 |
 | Claude Haiku 5.5 zero-shot, rule fixed in advance (rating 2 or 3) | 0.445 | 0.617 | 0.064 | 0.066 |
 | same ratings, rule chosen after seeing them (rating 1, 2 or 3), post-hoc | 0.531 | 0.617 | 0.171 | 0.868 |
 
@@ -57,6 +57,7 @@ Author: Soroush Azari
 | `14_llm_fourlevel_agreement.py` | four-level agreement between human label and LLM rating |
 | `15_agent_outcomes.py` | exploratory, post-hoc: share of 24 public SWE-bench submissions that resolve each annotated issue, by human label (downloads the result files from a pinned commit) |
 | `16_handlabel_agreement.py` | agreement between the author's and Claude's category labels on the 20-issue sample |
+| `17_review_checks.py` | post-hoc checks added after review: precision and flagged share, stricter label rules (no retraining), split by token length, coverage of the agent-outcome denominator |
 
 ## Reproduce
 Python 3.12 was used.
