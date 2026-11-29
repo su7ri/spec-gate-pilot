@@ -1,0 +1,9 @@
+.venv/
+data/
+__pycache__/
+.venv*/
+.DS_Store
+# per-instance files with the human labels (annotation licence not checked yet)
+results/oof_baselines.csv
+results/ft/*.csv
+results_run1_py39/oof_baselines.csv

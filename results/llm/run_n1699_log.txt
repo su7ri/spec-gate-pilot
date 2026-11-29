@@ -1,0 +1,40 @@
+model claude-haiku-5-5 | issues requested 1699 | already done 200 | to do 1499
+issues longer than --max_chars (will be cut, head only): 4 of 1499
+estimated input tokens 1.09M to 1.45M | estimated cost $0.112 to $0.148 (prices: $0.10 in, $0.50 out per million tokens)
+  50 done
+  100 done
+  150 done
+  200 done
+  250 done
+  300 done
+  350 done
+  400 done
+  450 done
+  500 done
+  550 done
+  600 done
+  650 done
+  700 done
+  750 done
+  800 done
+  850 done
+  900 done
+  950 done
+  1000 done
+  1050 done
+  1100 done
+  1150 done
+  1200 done
+  1250 done
+  1300 done
+  1350 done
+  1400 done
+  1450 done
+this run: 1499 replies | input tokens 1592718 | output tokens 4497 | cost $0.162
+
+replies: 1699 | could not parse: 0 | stop reasons: {'end_turn': 1699}
+rating counts: {0: 436, 1: 1206, 2: 55, 3: 2}
+
+Metrics on ALL issues:
+  LLM zero-shot  : {'macro_f1': 0.445, 'auroc': 0.617, 'kappa': 0.064, 'recall_bounce': 0.066}
+  TF-IDF, same issues: {'macro_f1': 0.598, 'auroc': 0.626, 'kappa': 0.2, 'recall_bounce': 0.583}

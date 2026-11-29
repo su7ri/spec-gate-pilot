@@ -1,0 +1,324 @@
+W1128 20:09:23.213000 24656 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: django | train n=1047 test n=652
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 21465.66it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.bias                | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6932 | elapsed 60s (0.91s per step)
+epoch 2/4 | mean train loss 0.6746 | elapsed 120s (0.91s per step)
+epoch 3/4 | mean train loss 0.6519 | elapsed 180s (0.91s per step)
+epoch 4/4 | mean train loss 0.6181 | elapsed 242s (0.92s per step)
+held-out metrics: {'macro_f1': 0.308, 'auroc': 0.595, 'kappa': 0.01, 'recall_bounce': 0.936}
+predicted bounce rate: 0.925 | saved -> results/ft/distilroberta_fold0_seed0.csv | total 252s
+W1128 20:13:41.726000 24677 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sympy+small | train n=1358 test n=341
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 16508.50it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6953 | elapsed 80s (0.94s per step)
+epoch 2/4 | mean train loss 0.6769 | elapsed 159s (0.94s per step)
+epoch 3/4 | mean train loss 0.6374 | elapsed 238s (0.93s per step)
+epoch 4/4 | mean train loss 0.5839 | elapsed 318s (0.93s per step)
+held-out metrics: {'macro_f1': 0.563, 'auroc': 0.592, 'kappa': 0.127, 'recall_bounce': 0.49}
+predicted bounce rate: 0.422 | saved -> results/ft/distilroberta_fold1_seed0.csv | total 323s
+W1128 20:19:10.094000 24700 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sklearn+pytest+xarray | train n=1366 test n=333
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 14314.06it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6965 | elapsed 80s (0.93s per step)
+epoch 2/4 | mean train loss 0.6873 | elapsed 160s (0.93s per step)
+epoch 3/4 | mean train loss 0.6585 | elapsed 240s (0.93s per step)
+epoch 4/4 | mean train loss 0.6242 | elapsed 319s (0.93s per step)
+held-out metrics: {'macro_f1': 0.63, 'auroc': 0.673, 'kappa': 0.26, 'recall_bounce': 0.578}
+predicted bounce rate: 0.438 | saved -> results/ft/distilroberta_fold2_seed0.csv | total 325s
+W1128 20:24:40.674000 24731 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sphinx+mpl+astropy+pylint | train n=1326 test n=373
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 14589.13it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6909 | elapsed 78s (0.94s per step)
+epoch 2/4 | mean train loss 0.6724 | elapsed 155s (0.93s per step)
+epoch 3/4 | mean train loss 0.6233 | elapsed 232s (0.93s per step)
+epoch 4/4 | mean train loss 0.5904 | elapsed 309s (0.93s per step)
+held-out metrics: {'macro_f1': 0.55, 'auroc': 0.608, 'kappa': 0.122, 'recall_bounce': 0.61}
+predicted bounce rate: 0.525 | saved -> results/ft/distilroberta_fold3_seed0.csv | total 315s
+W1128 20:30:01.077000 24751 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: django | train n=1047 test n=652
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 12372.94it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6943 | elapsed 61s (0.93s per step)
+epoch 2/4 | mean train loss 0.6698 | elapsed 122s (0.93s per step)
+epoch 3/4 | mean train loss 0.6476 | elapsed 183s (0.92s per step)
+epoch 4/4 | mean train loss 0.6158 | elapsed 244s (0.92s per step)
+held-out metrics: {'macro_f1': 0.3, 'auroc': 0.596, 'kappa': 0.013, 'recall_bounce': 0.951}
+predicted bounce rate: 0.937 | saved -> results/ft/distilroberta_fold0_seed1.csv | total 254s
+W1128 20:34:20.981000 24771 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sympy+small | train n=1358 test n=341
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 14515.65it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6935 | elapsed 79s (0.92s per step)
+epoch 2/4 | mean train loss 0.6729 | elapsed 157s (0.92s per step)
+epoch 3/4 | mean train loss 0.6290 | elapsed 236s (0.93s per step)
+epoch 4/4 | mean train loss 0.5810 | elapsed 315s (0.93s per step)
+held-out metrics: {'macro_f1': 0.499, 'auroc': 0.61, 'kappa': 0.057, 'recall_bounce': 0.739}
+predicted bounce rate: 0.707 | saved -> results/ft/distilroberta_fold1_seed1.csv | total 321s
+W1128 20:39:47.584000 24821 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sklearn+pytest+xarray | train n=1366 test n=333
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 11144.21it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6978 | elapsed 79s (0.92s per step)
+epoch 2/4 | mean train loss 0.6816 | elapsed 158s (0.92s per step)
+epoch 3/4 | mean train loss 0.6633 | elapsed 236s (0.92s per step)
+epoch 4/4 | mean train loss 0.6436 | elapsed 315s (0.92s per step)
+held-out metrics: {'macro_f1': 0.574, 'auroc': 0.642, 'kappa': 0.168, 'recall_bounce': 0.714}
+predicted bounce rate: 0.622 | saved -> results/ft/distilroberta_fold2_seed1.csv | total 320s
+W1128 20:45:13.310000 24847 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sphinx+mpl+astropy+pylint | train n=1326 test n=373
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 10715.18it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6947 | elapsed 77s (0.92s per step)
+epoch 2/4 | mean train loss 0.6768 | elapsed 154s (0.92s per step)
+epoch 3/4 | mean train loss 0.6375 | elapsed 230s (0.93s per step)
+epoch 4/4 | mean train loss 0.6080 | elapsed 308s (0.93s per step)
+held-out metrics: {'macro_f1': 0.537, 'auroc': 0.604, 'kappa': 0.116, 'recall_bounce': 0.662}
+predicted bounce rate: 0.579 | saved -> results/ft/distilroberta_fold3_seed1.csv | total 313s
+W1128 20:50:32.388000 24893 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: django | train n=1047 test n=652
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 14281.73it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6921 | elapsed 62s (0.93s per step)
+epoch 2/4 | mean train loss 0.6702 | elapsed 122s (0.93s per step)
+epoch 3/4 | mean train loss 0.6530 | elapsed 183s (0.92s per step)
+epoch 4/4 | mean train loss 0.6277 | elapsed 245s (0.93s per step)
+held-out metrics: {'macro_f1': 0.267, 'auroc': 0.585, 'kappa': 0.004, 'recall_bounce': 0.975}
+predicted bounce rate: 0.971 | saved -> results/ft/distilroberta_fold0_seed2.csv | total 255s
+W1128 20:54:53.544000 25008 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sympy+small | train n=1358 test n=341
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 11832.43it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6910 | elapsed 79s (0.93s per step)
+epoch 2/4 | mean train loss 0.6789 | elapsed 157s (0.92s per step)
+epoch 3/4 | mean train loss 0.6541 | elapsed 236s (0.92s per step)
+epoch 4/4 | mean train loss 0.6170 | elapsed 315s (0.93s per step)
+held-out metrics: {'macro_f1': 0.551, 'auroc': 0.603, 'kappa': 0.106, 'recall_bounce': 0.58}
+predicted bounce rate: 0.522 | saved -> results/ft/distilroberta_fold1_seed2.csv | total 320s
+W1128 21:00:19.652000 25104 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sklearn+pytest+xarray | train n=1366 test n=333
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 12523.27it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6940 | elapsed 79s (0.92s per step)
+epoch 2/4 | mean train loss 0.6871 | elapsed 158s (0.92s per step)
+epoch 3/4 | mean train loss 0.6616 | elapsed 237s (0.92s per step)
+epoch 4/4 | mean train loss 0.6307 | elapsed 317s (0.92s per step)
+held-out metrics: {'macro_f1': 0.634, 'auroc': 0.684, 'kappa': 0.272, 'recall_bounce': 0.688}
+predicted bounce rate: 0.541 | saved -> results/ft/distilroberta_fold2_seed2.csv | total 323s
+W1128 21:05:48.814000 25229 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+device: mps | held-out fold: sphinx+mpl+astropy+pylint | train n=1326 test n=373
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 16813.17it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: distilroberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/4 | mean train loss 0.6887 | elapsed 77s (0.93s per step)
+epoch 2/4 | mean train loss 0.6724 | elapsed 154s (0.92s per step)
+epoch 3/4 | mean train loss 0.6451 | elapsed 231s (0.93s per step)
+epoch 4/4 | mean train loss 0.6056 | elapsed 310s (0.93s per step)
+held-out metrics: {'macro_f1': 0.506, 'auroc': 0.583, 'kappa': 0.092, 'recall_bounce': 0.728}
+predicted bounce rate: 0.660 | saved -> results/ft/distilroberta_fold3_seed2.csv | total 316s

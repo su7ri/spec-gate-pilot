@@ -1,0 +1,15 @@
+model claude-haiku-5-5 | issues requested 200 | already done 0 | to do 200
+issues longer than --max_chars (will be cut, head only): 0 of 200
+estimated input tokens 0.14M to 0.19M | estimated cost $0.015 to $0.019 (prices: $0.10 in, $0.50 out per million tokens)
+  50 done
+  100 done
+  150 done
+  200 done
+this run: 200 replies | input tokens 207031 | output tokens 600 | cost $0.021
+
+replies: 200 | could not parse: 0 | stop reasons: {'end_turn': 200}
+rating counts: {0: 52, 1: 143, 2: 5}
+
+Metrics on SUBSET of 200 issues (a pilot, not a reported result):
+  LLM zero-shot  : {'macro_f1': 0.403, 'auroc': 0.633, 'kappa': 0.022, 'recall_bounce': 0.036}
+  TF-IDF, same issues: {'macro_f1': 0.601, 'auroc': 0.628, 'kappa': 0.205, 'recall_bounce': 0.602}

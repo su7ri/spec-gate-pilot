@@ -1,0 +1,49 @@
+model claude-haiku-5-5 | issues in the study: 1699 | issues with a reply: 1699
+missing (no reply at all): 0 | reply but no parseable digit: 0 | stop reasons: {'end_turn': 1699}
+tokens in 1799749, out 5097, cost at $0.10/$0.50 per million: $0.183 (the replies in the file, including the first 200)
+issues used below: 1699 (the same issues are used for TF-IDF in every comparison)
+
+Rows: human label (max of 3 annotators, 0-3). Columns: LLM rating 0-3. Cells: number of issues.
+rating    0    1   2  3
+human                  
+0       189  206   1  0
+1       161  479  13  0
+2        76  438  28  0
+3        10   83  13  2
+LLM rating counts: {0: 436, 1: 1206, 2: 55, 3: 2} | human label counts: {0: 396, 1: 653, 2: 542, 3: 108}
+share of issues the LLM rates 0/1/2/3 among HUMAN-fine (bounce=0) and HUMAN-bounce (bounce=1):
+rating      0      1      2      3
+bounce                            
+0       0.334  0.653  0.013  0.000
+1       0.132  0.802  0.063  0.003
+
+PRIMARY (fixed in advance): bounce = rating 2 or 3
+  pooled over all used issues; share predicted bounce 0.034 (true share 0.383)
+                 LLM [95% interval]       TF-IDF   LLM minus TF-IDF [95% paired interval]
+  macro_f1       0.445 [0.426, 0.464]        0.598    -0.153 [-0.185, -0.122]
+  auroc          0.617 [0.595, 0.638]        0.626    -0.009 [-0.042, +0.023]
+  kappa          0.064 [0.040, 0.086]        0.200    -0.136 [-0.190, -0.086]
+  recall_bounce  0.066 [0.048, 0.085]        0.583    -0.517 [-0.560, -0.473]
+  per held-out fold (macro_f1 / auroc / kappa / recall | share predicted bounce vs true):
+    django                     n=652  0.433 / 0.594 / 0.016 / 0.030 | 0.021 vs 0.311
+    sympy+small                n=341  0.437 / 0.590 / 0.078 / 0.089 | 0.050 vs 0.460
+    sklearn+pytest+xarray      n=333  0.441 / 0.662 / 0.091 / 0.091 | 0.045 vs 0.462
+    sphinx+mpl+astropy+pylint  n=373  0.454 / 0.630 / 0.072 / 0.066 | 0.029 vs 0.365
+
+POST-HOC (chosen after seeing the rating counts; not the headline): bounce = rating 1, 2 or 3
+  pooled over all used issues; share predicted bounce 0.743 (true share 0.383)
+                 LLM [95% interval]       TF-IDF   LLM minus TF-IDF [95% paired interval]
+  macro_f1       0.531 [0.505, 0.555]        0.598    -0.067 [-0.098, -0.037]
+  auroc          0.617 [0.595, 0.638]        0.626    -0.009 [-0.042, +0.023]
+  kappa          0.171 [0.134, 0.205]        0.200    -0.030 [-0.084, +0.024]
+  recall_bounce  0.868 [0.842, 0.893]        0.583    +0.285 [+0.242, +0.329]
+  per held-out fold (macro_f1 / auroc / kappa / recall | share predicted bounce vs true):
+    django                     n=652  0.498 / 0.594 / 0.135 / 0.837 | 0.712 vs 0.311
+    sympy+small                n=341  0.496 / 0.590 / 0.119 / 0.892 | 0.824 vs 0.460
+    sklearn+pytest+xarray      n=333  0.610 / 0.662 / 0.266 / 0.857 | 0.709 vs 0.462
+    sphinx+mpl+astropy+pylint  n=373  0.527 / 0.630 / 0.181 / 0.897 | 0.756 vs 0.365
+
+AUROC needs no threshold (rating used as the score, many ties): pooled 0.617 | mean of the 4 fold AUROCs 0.619
+(for TF-IDF on the same issues: pooled 0.626)
+Intervals resample issues, not repositories, so they are optimistic.
+saved results/llm_eval_claude-haiku-5-5.csv
