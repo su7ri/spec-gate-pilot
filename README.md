@@ -30,7 +30,8 @@ Author: Soroush Azari
 - The simple TF-IDF baseline is not beaten by the fine-tuned encoder or by the zero-shot LLM. All model kappas are at most about 0.2, against 0.241 between the human annotators.
 - Bootstrap intervals are in `results/*.csv`. They resample issues, not repositories, so they are optimistic.
 - Added after seeing the literature (not pre-specified): four-level agreement between the human label and the Haiku rating, kappa 0.103 (95% interval 0.074 to 0.132), `scripts/14_llm_fourlevel_agreement.py`.
-- A 20-issue content check with six categories (error information, expected behaviour, implementation details, external references, reproduction steps, version/environment) was labelled by an LLM (Claude), not by a human. It is descriptive only: `scripts/12_*`, `scripts/13_*`, `results/handlabel_summary.csv`.
+- A 20-issue content check with six categories (error information, expected behaviour, implementation details, external references, reproduction steps, version/environment) was labelled by the author and, independently, by an LLM (Claude) as a second rater: 104 of 120 decisions agree (kappa 0.73). The author had seen Claude's labels earlier in the work, so the two sets are not fully independent. It is descriptive only: `scripts/12_*`, `scripts/13_*`, `scripts/16_*`, `results/handlabel_summary_author.csv` (author's labels), `results/handlabel_summary.csv` (Claude's labels), `results/handlabel_agreement.csv`.
+- Agent outcomes (exploratory, post-hoc): for each annotated issue, the share of 24 public SWE-bench submissions that resolved it. Issues with a higher human rating are resolved by fewer systems (Spearman rho -0.273 [-0.314, -0.229] over 1,699 issues; 24 of 24 systems; negative in every repository with at least 50 issues). This is a correlation, not a cause: difficulty and test validity are not controlled. `scripts/15_*`, `results/agent_outcomes_*.csv`.
 - The whole LLM run (1,699 issues) cost about 0.18 US dollars.
 
 ## Limitations
@@ -54,6 +55,8 @@ Author: Soroush Azari
 | `10_llm_zero_shot.py`, `11_eval_llm.py` | Haiku zero-shot ratings (needs `ANTHROPIC_API_KEY` in the environment) and their evaluation |
 | `12_make_handlabel_sample.py`, `13_handlabel_summary.py` | the 20-issue content check |
 | `14_llm_fourlevel_agreement.py` | four-level agreement between human label and LLM rating |
+| `15_agent_outcomes.py` | exploratory, post-hoc: share of 24 public SWE-bench submissions that resolve each annotated issue, by human label (downloads the result files from a pinned commit) |
+| `16_handlabel_agreement.py` | agreement between the author's and Claude's category labels on the 20-issue sample |
 
 ## Reproduce
 Python 3.12 was used.
