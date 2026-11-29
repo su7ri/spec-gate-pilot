@@ -1,6 +1,6 @@
 # spec-gate-pilot
 
-A small pilot: can a trained classifier flag GitHub issues that are too underspecified for a coding agent to attempt, and which parts of the text drive its decision?
+A small pilot: can a trained classifier predict which GitHub issues human annotators rate as underspecified, and which parts of the text drive its decision?
 
 This is a pilot, not a finished study. Several results are weak or null and are reported as they are. Prior work already evaluates prompted LLMs on the same labels (BouncerBench, arXiv 2506.17812), so no novelty is claimed.
 
